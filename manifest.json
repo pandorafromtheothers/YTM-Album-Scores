@@ -1,0 +1,27 @@
+{
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "@fto-biased",
+        "data_collection_permissions": {
+            "required": ["none"]
+        }
+      }
+    },
+    "name": "biased2",
+    "version": "1.0",
+    "manifest_version": 3,
+    "permissions": [
+        "scripting"
+    ],
+    "content_scripts": [
+        {
+            "js": ["main.js"],
+            "matches": ["https://music.youtube.com/*"],
+            "css": ["biased-style.css"]
+        }
+    ],
+    "action": {
+        "default_icon": "logo.png",
+        "default_title": "biased"
+    }
+}
