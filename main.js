@@ -1,5 +1,3 @@
-let Loaded = false;
-let LastAlbum = "";
 let PageType = {};
 
 new MutationObserver(() => {
@@ -8,21 +6,13 @@ new MutationObserver(() => {
         if (location.href.includes(type))
             _continue = true;
     })
-    if(!_continue){
-        Loaded = false;
-        return;
-    }
-
-    if ((LastAlbum == location.search) && (Loaded))
+    if(!_continue)
         return;
 
     PageType = AlbumPageType.Set();
     let _rendered = document.querySelector(PageType.loadedClass);
-    if (_rendered) {
+    if ((_rendered) && (_rendered.offsetWidth > 0)) 
         InitRender();
-        Loaded = true;
-        LastAlbum = location.search;
-    }
 }).observe(document, { subtree: true, childList: true });
 
 document.addEventListener("click", (e) => {
