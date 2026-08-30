@@ -6,6 +6,9 @@
   justify-content: center;
   margin-top: 10px;
 }
+.private-rating{
+  justify-content: flex-start;
+}
 
 .fto-biased-rating>div {
   width: fit-content;

@@ -1,15 +1,23 @@
 let Loaded = false;
 let LastAlbum = "";
+let PageType = {};
 
 new MutationObserver(() => {
-    if (!location.href.includes('playlist?list=')) {
+    let _continue = false;
+    AlbumPageType.Types.forEach(type => {
+        if (location.href.includes(type))
+            _continue = true;
+    })
+    if(!_continue){
         Loaded = false;
         return;
     }
+
     if ((LastAlbum == location.search) && (Loaded))
         return;
 
-    let _rendered = document.querySelector(".second-subtitle-container.style-scope.ytmusic-responsive-header-renderer");
+    PageType = AlbumPageType.Set();
+    let _rendered = document.querySelector(PageType.loadedClass);
     if (_rendered) {
         InitRender();
         Loaded = true;
@@ -26,22 +34,22 @@ document.addEventListener("click", (e) => {
 
 
 function InitRender() {
-    let parent = document.getElementsByClassName("second-subtitle-container style-scope ytmusic-responsive-header-renderer");
-    if (parent.length == 0)
+    let _parent = document.querySelector(PageType.containerClass);
+    if (_parent == null)
         return;
-    if(document.querySelector(".fto-biased-rating"))
+    if (document.querySelector(".fto-biased-rating"))
         return;
 
-    parent = parent[0].parentNode;
-    let _before = parent.querySelector(".action-buttons.style-scope.ytmusic-responsive-header-renderer");
+    _parent = _parent.parentNode;
+    let _before = _parent.querySelector(PageType.beforeClass);
     let _element = document.createElement("div");
-    _element.className = "fto-biased-rating";
+    _element.className = "fto-biased-rating" + PageType.RateClass();
 
     let _element2 = document.createElement("div");
     upsertScoreElement(_element2);
     _element.append(_element2);
 
-    parent.insertBefore(_element, _before);
+    _parent.insertBefore(_element, _before);
 }
 function upsertScoreElement(element) {
     let _score = getScore();
@@ -87,7 +95,7 @@ function getScoreColor(score) {
 function getScore() {
     let _result = 0;
 
-    let _htmlList = document.querySelector('.description.scroller.scroller-on-hover.style-scope.ytmusic-two-column-browse-results-renderer[main-page-type="MUSIC_PAGE_TYPE_ALBUM"]').querySelectorAll("ytmusic-responsive-list-item-renderer");
+    let _htmlList = document.querySelector(PageType.trackListClass).querySelectorAll("ytmusic-responsive-list-item-renderer");
 
     let _count = _htmlList.length;
 
@@ -115,7 +123,7 @@ function getScore() {
             else
                 _result += _score;
         }
-        else{
+        else {
             _count -= 1;
         }
     }

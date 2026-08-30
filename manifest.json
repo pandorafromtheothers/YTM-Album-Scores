@@ -15,7 +15,7 @@
     ],
     "content_scripts": [
         {
-            "js": ["main.js"],
+            "js": ["main.js", "page-types.js"],
             "matches": ["https://music.youtube.com/*"],
             "css": ["biased-style.css"]
         }
