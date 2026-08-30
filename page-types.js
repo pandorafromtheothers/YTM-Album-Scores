@@ -31,7 +31,7 @@ AlbumPageType.SetDefault = function(){
 }
 AlbumPageType.SetPrivate = function(){
     this.Type = 1;
-    this.loadedClass = "[like-status]";
+    this.loadedClass = ".ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeTouchResponseInverse";
     this.containerClass = ".second-subtitle.style-scope.ytmusic-detail-header-renderer";
     this.beforeClass = ".detail-page-menu.style-scope.ytmusic-detail-header-renderer";
     this.trackListClass = 'ytmusic-section-list-renderer';
