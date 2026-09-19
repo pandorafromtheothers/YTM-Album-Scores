@@ -10,8 +10,8 @@ new MutationObserver(() => {
         return;
 
     PageType = AlbumPageType.Set();
-    let _rendered = document.querySelector(PageType.loadedClass);
-    if ((_rendered) && (_rendered.offsetWidth > 0)) 
+    let _canBeRendered = PageType.checkComponents();
+    if (_canBeRendered) 
         InitRender();
 }).observe(document, { subtree: true, childList: true });
 
