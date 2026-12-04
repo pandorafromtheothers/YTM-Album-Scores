@@ -5,6 +5,8 @@
   display: flex;
   justify-content: center;
   margin-top: 10px;
+  cursor: pointer;
+  text-decoration: none;
 }
 .private-rating{
   justify-content: flex-start;

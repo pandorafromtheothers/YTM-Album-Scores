@@ -32,7 +32,8 @@ function InitRender() {
 
     _parent = _parent.parentNode;
     let _before = _parent.querySelector(PageType.beforeClass);
-    let _element = document.createElement("div");
+    let _element = document.createElement("a");
+    _element.href = openAOTY();
     _element.className = "fto-biased-rating" + PageType.RateClass();
 
     let _element2 = document.createElement("div");
@@ -120,4 +121,19 @@ function getScore() {
     _result = _result / _count * 10;
     _result = _result % 1 != 0 ? (_result).toFixed(2) : _result;
     return _result;
+}
+
+function openAOTY() {
+    let _query = "";
+    let _realName = [];
+
+    let _nameArray = document.querySelector(".strapline-text.style-scope.ytmusic-responsive-header-renderer.complex-string").children;
+    for (let index = 0; index < _nameArray.length; index+=2) {
+        _realName.push(_nameArray[index].textContent);
+    }
+    _realName.push(document.querySelector(".title.style-scope.ytmusic-responsive-header-renderer").textContent);
+
+    _query = _realName.join("+");
+    
+    return `https://www.albumoftheyear.org/search/?q=${_query}`;
 }
