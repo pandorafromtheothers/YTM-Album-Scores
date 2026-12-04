@@ -134,7 +134,7 @@ function openAOTY() {
     }
     _realName.push(document.querySelector(".title.style-scope.ytmusic-responsive-header-renderer").textContent);
 
-    _query = _realName.join("+");
+    _query = encodeURIComponent(_realName.join(" "));
     
     return `https://www.albumoftheyear.org/search/?q=${_query}`;
 }
