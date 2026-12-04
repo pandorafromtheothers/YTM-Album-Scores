@@ -34,6 +34,7 @@ function InitRender() {
     let _before = _parent.querySelector(PageType.beforeClass);
     let _element = document.createElement("a");
     _element.href = openAOTY();
+    _element.target = "_blank";
     _element.className = "fto-biased-rating" + PageType.RateClass();
 
     let _element2 = document.createElement("div");
