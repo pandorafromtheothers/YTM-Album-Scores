@@ -106,7 +106,7 @@ function getScore() {
                     let _time = _htmlList[index].querySelector("yt-formatted-string.fixed-column[ellipsis-truncate-styling][ellipsis-truncate]").textContent.split(":");
                     let _titleEl = _htmlList[index].querySelector("yt-formatted-string.title");
                     let _title = (_titleEl?.getAttribute("title") ?? _titleEl?.textContent ?? "").toLowerCase();
-                    if (_time[0] == "0" || _title.includes("interlude"))
+                    if (_time[0] == "0" || _title.includes("interlude") || _title.includes("instrumental"))
                         _score = -1;
                     else
                         _score = 0.5;
