@@ -104,7 +104,8 @@ function getScore() {
                     break;
                 case "INDIFFERENT":
                     let _time = _htmlList[index].querySelector("yt-formatted-string.fixed-column[ellipsis-truncate-styling][ellipsis-truncate]").textContent.split(":");
-                    if (_time[0] == "0")
+                    let _title = _htmlList[index].querySelector("yt-formatted-string.title").textContent.toLowerCase();
+                    if (_time[0] == "0" || _title.includes("interlude"))
                         _score = -1;
                     else
                         _score = 0.5;
